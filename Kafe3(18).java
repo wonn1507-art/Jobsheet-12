@@ -1,34 +1,45 @@
 import java.util.Scanner;
 class Kafe3 {
-    public static void main(String[] args) {
-    Scanner sc = new Scanner(System.in); {
-       
-        System.out.print("Masukkan nomor menu yang ingin Anda pesan : ");
-        int pilihanMenu = sc.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin Anda pesan : ");
-        int banyakItem = sc.nextInt();
-        int totalBayar = hitungTotalHarga(pilihanMenu, banyakItem);
-        System.out.println("Total harga yang harus dibayar: Rp." + totalBayar);
-        }
-    }
-    public static void Menu(String namaPelanggan, boolean isMember) {
-        System.out.println("Selamat datang, " + namaPelanggan + "!");
-        if (isMember) {
-            System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
-        }
-
-        System.out.println("\n     Menu Resto Kafe");
-        System.out.println("1. Kopi Hitam - Rp.15.000");
-        System.out.println("2. Cappuccino - Rp.20.000");
-        System.out.println("3. Latte - Rp.22.000");
-        System.out.println("4. Teh Tarik - Rp.12.000");
-        System.out.println("5. Roti Bakar - Rp.10.000");
-        System.out.println("6. Mie Goreng - Rp.18.000");
-        System.out.println("\nSilahkan pilih menu yang Anda inginkan.");
-    }
     public static int hitungTotalHarga(int pilihanMenu, int banyakItem) {
         int hargaItems[] = {15000, 20000, 22000, 12000, 10000, 18000};
         int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
         return hargaTotal;
+    }
+    public static void Menu() {
+        String[] nama = {"Kopi Hitam", "Cappuccino", "Latte", "Teh Tarik", "Roti Bakar", "Mie Goreng"};
+        int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
+        System.out.println("        MENU KAFE  ");
+        for (int i = 0; i < nama.length; i++) {
+            System.out.println((i + 1) + ". " + nama[i] + " - Rp " + hargaItems[i]);
+        }
+    }
+    public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in); {
+        int totalBayar = 0;
+
+        Menu();
+        System.out.print("Berapa jenis menu yang dipesan? ");
+        int jumlahJenis = sc.nextInt();
+
+        for (int i = 1; i <= jumlahJenis; i++) {
+            System.out.print("Nomor menu ke-" + i + ": ");
+            int pilihan = sc.nextInt();
+            if (pilihan < 1 || pilihan > 6) {
+                System.out.println("Menu tidak tersedia");
+                i--;
+                continue;
+            }
+            System.out.print("Jumlah item: ");
+            int jumlah = sc.nextInt();
+            if (jumlah <= 0) {
+                System.out.println("Jumlah harus lebih dari 0");
+                i--;
+                continue;
+            }
+            totalBayar += hitungTotalHarga(pilihan, jumlah);
+        }
+        System.out.println("Total seluruh pesanan: Rp " + totalBayar);
+        sc.close();
+    }
     }
 }
