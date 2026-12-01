@@ -1,15 +1,13 @@
 class PengunjungCafe {
     public static void main(String[] args) {
-        String[] tamu = {"Ali", "Budi", "Citra"};
-        daftarPengunjung(tamu);
+        daftarPengunjung(5, "Ali", "Budi", "Citra");
     }
-    static void daftarPengunjung(String... namaPengunjung) {
+    static void daftarPengunjung(int nomorMeja, String... namaPengunjung) {
+        System.out.println("Nomor Meja: " + nomorMeja);
         System.out.println("Daftar Nama Pengunjung:");
-        int nomor = 1;
 
-        for (String nama : namaPengunjung) {
-            System.out.println(nomor + ". " + nama);
-            nomor++;
+        for (int i = 0; i < namaPengunjung.length; i++) {
+            System.out.println((i + 1) + ". " + namaPengunjung[i]);
         }
     }
 }
