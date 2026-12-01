@@ -1,22 +1,20 @@
 class HitungBalok {
-
-    static int kali2(int x) {
-        return x * 2;
-    }
-    static int tambah(int a, int b) {
-        return a + b;
-    }
-    static void cetak(int n) {
-        for (int i = n; i > 0; i -= 2) {
-            System.out.print(i + " ");
-        }
-        System.out.println();
-    }
-
     public static void main(String[] args) {
-        int a = kali2(3);
-        int b = tambah(a, kali2(1));
-        cetak(b);
-        cetak(tambah(b, -a) + 1);
+        int p = 4;
+        int l = 3;
+        int t = 5;
+        int L = hitungLuas(p, l);
+        System.out.println(
+            "Luas Persegi Panjang adalah " + L);
+        int vol = hitungVolume(p, l, t);
+        System.out.println("Volume Balok adalah " + vol);
+    }
+    static int hitungLuas(int pjg, int lb) {
+        int luas = pjg * lb;
+        return luas;
+    }
+    static int hitungVolume(int tinggi, int a, int b) {
+        int volume = hitungLuas(a, b) * tinggi;
+        return volume;
     }
 }
